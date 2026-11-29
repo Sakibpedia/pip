@@ -57,10 +57,12 @@ class Constraint:
         elif not other.hash_options:
             hash_options = {alg: list(v) for alg, v in self.hash_options.items()}
         else:
-            hash_options = {
-                alg: [v for v in other.hash_options[alg] if v in self.hash_options[alg]]
-                for alg in self.hash_options.keys() & other.hash_options.keys()
-            }
+            hash_options = {}
+            for alg in self.hash_options.keys() & other.hash_options.keys():
+                self_hashes = set(self.hash_options[alg])
+                hash_options[alg] = [
+                    v for v in other.hash_options[alg] if v in self_hashes
+                ]
         links = self.links
         if other.link:
             links = links.union([other.link])
